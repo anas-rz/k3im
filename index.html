@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -320,10 +320,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#key-features" class="md-nav__link">
+  <a href="#train-a-model-in-60-seconds" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Key Features
+        Train a model in 60 seconds
       
     </span>
   </a>
@@ -331,10 +331,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#installation" class="md-nav__link">
+  <a href="#what-you-get" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Installation
+        What you get
       
     </span>
   </a>
@@ -342,71 +342,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#quickstart" class="md-nav__link">
+  <a href="#why-you-can-rely-on-it" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Quickstart
+        Why you can rely on it
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Quickstart">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#choose-your-preferred-backend" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Choose Your Preferred Backend
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#1d-sequence-classification-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1D Sequence Classification Example
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2d-image-classification-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2D Image Classification Example
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3d-video-classification-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3D / Video Classification Example
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#navigation" class="md-nav__link">
+  <a href="#which-model-should-i-start-with" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Navigation
+        Which model should I start with?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where to next
       
     </span>
   </a>
@@ -655,98 +616,142 @@
 
 
 <h1 id="k3im-keras-3-image-models">K3IM: Keras 3 Image Models</h1>
-<p><img alt="Logo" src="assets/Banner.png" /></p>
-<p><strong>K3IM</strong> empowers you with a rich collection of modern vision and classification models tailored for <strong>1D data</strong> (time series, signals, audio), <strong>2D images</strong>, <strong>3D volumetric scans</strong>, and <strong>spatiotemporal video data</strong>.</p>
-<p>Built natively on <strong>Keras 3</strong>, all models effortlessly run across <strong>TensorFlow</strong>, <strong>PyTorch</strong>, or <strong>JAX</strong> without changing a single line of model code.</p>
+<p><img alt="K3IM banner" src="assets/Banner.png" /></p>
+<p><strong>38 published architectures for signals, images, volumes and video. Each is a plain <code>keras.Model</code> that runs on JAX, PyTorch or TensorFlow.</strong></p>
+<p>Getting from <em>"this paper looks right for my data"</em> to <em>"it's training on my data"</em> usually means a weekend of porting code and fixing shapes. With K3IM it's one import, a few size arguments, and <code>.fit()</code>.</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span>k3im
+</code></pre></div>
 <hr />
-<h2 id="key-features">Key Features</h2>
+<h2 id="train-a-model-in-60-seconds">Train a model in 60 seconds</h2>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"KERAS_BACKEND"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"jax"</span>  <span class="c1"># or "torch" / "tensorflow", set BEFORE importing keras</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">keras</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">k3im.simple_vit</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleViT</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"float32"</span><span class="p">)</span>  <span class="c1"># replace with your images</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,))</span>              <span class="c1"># replace with your labels</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">SimpleViT</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">patch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+    <span class="n">optimizer</span><span class="o">=</span><span class="s2">"adam"</span><span class="p">,</span>
+    <span class="n">loss</span><span class="o">=</span><span class="n">keras</span><span class="o">.</span><span class="n">losses</span><span class="o">.</span><span class="n">SparseCategoricalCrossentropy</span><span class="p">(</span><span class="n">from_logits</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>  <span class="c1"># models return logits</span>
+    <span class="n">metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">"accuracy"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+</code></pre></div>
+<p>Every model in the library works the same way.</p>
+<div class="admonition warning">
+<p class="admonition-title">Set the backend first</p>
+<p><code>KERAS_BACKEND</code> must be set before the first <code>import keras</code>, whether directly or through <code>k3im</code>. Keras reads it once, at import time.</p>
+</div>
+<hr />
+<h2 id="what-you-get">What you get</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>38 ready-to-train architectures</strong></td>
+<td>ViT, Swin, CaiT, CCT, ConvMixer, CrossViT, DeepViT, EANet, FNet, FocalNet, gMLP, MLP-Mixer, TokenLearner, ViViT and more</td>
+</tr>
+<tr>
+<td><strong>4 data shapes</strong></td>
+<td><a href="1d_models/">1D signals</a> · <a href="2d_models/">2D images</a> · <a href="3d_models/">3D volumes</a> · <a href="space_time_models/">video</a></td>
+</tr>
+<tr>
+<td><strong>3 backends</strong></td>
+<td>JAX, PyTorch, TensorFlow. Switch with one environment variable</td>
+</tr>
+<tr>
+<td><strong>Pretrained weights</strong></td>
+<td><code>mixer_b16_224</code> and <code>mixer_l16_224</code> (ImageNet, 224×224)</td>
+</tr>
+<tr>
+<td><strong>Backbones</strong></td>
+<td>2D models return features instead of logits with <code>num_classes=None</code> (all except MLP-Mixer)</td>
+</tr>
+<tr>
+<td><strong>Augmentation in the graph</strong></td>
+<td>2D models (except MLP-Mixer) accept an <code>aug=</code> layer</td>
+</tr>
+<tr>
+<td><strong>Reusable layers</strong></td>
+<td><a href="layers/">Tokenizers, class tokens, external attention, focal modulation…</a></td>
+</tr>
+<tr>
+<td><strong>Runnable notebooks</strong></td>
+<td><a href="examples/spin_up_the_simplest_1d/">1D</a> · <a href="examples/spin_up_the_simplest/">2D</a> · <a href="examples/spin_up_the_simplest_3d_video/">3D/video</a></td>
+</tr>
+<tr>
+<td><strong>MIT license</strong></td>
+<td>Use it at work, ship it, fork it</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No lock-in.</strong> A K3IM model is a standard <code>keras.Model</code>, so <code>summary()</code>, callbacks, <code>fit</code>/<code>evaluate</code>/<code>predict</code> and weight saving work as usual. Each architecture is one short, readable module.</p>
+<hr />
+<h2 id="why-you-can-rely-on-it">Why you can rely on it</h2>
 <ul>
-<li><strong>Multi-Backend Support</strong>: Seamlessly switch between JAX, PyTorch, and TensorFlow backends.</li>
-<li><strong>Comprehensive Dimensionality Coverage</strong>:</li>
-<li><strong>1D Models</strong>: Transformers, Mixers, and MLPs tailored for sequences and sensor signals.</li>
-<li><strong>2D Image Models</strong>: ViT, CaiT, CCT, Swin, ConvMixer, gMLP, FocalNet, MLP-Mixer, TokenLearner, and more.</li>
-<li><strong>3D &amp; Video Models</strong>: 3D Vision Transformers, ConvMixer 3D, and space-time factorized architectures (ViViT, Video-Mixer, Video-EANet).</li>
-<li><strong>Lightweight &amp; Modular</strong>: High performance implementations with clean, readable code and minimal dependencies.</li>
+<li><strong>Tested on every push</strong> across JAX, PyTorch and TensorFlow on Python 3.10–3.12. Each model must build, return the correct output shape with finite values, and then complete a training step that actually updates its weights.</li>
+<li><strong>The README examples are executed by the test suite</strong>, so they stay correct.</li>
+<li><strong>Traceable to the papers.</strong> Every page links each model to its original publication. Many models are ports of well-reviewed reference code from <a href="https://github.com/lucidrains/vit-pytorch"><code>vit-pytorch</code></a> and the official <a href="https://keras.io/examples/vision/">Keras code examples</a>.</li>
 </ul>
 <hr />
-<h2 id="installation">Installation</h2>
-<pre><code class="language-bash">pip install k3im
-</code></pre>
-<p>Or install in editable mode for development:</p>
-<pre><code class="language-bash">git clone https://github.com/anas-rz/k3im.git
-cd k3im
-pip install -e &quot;.[dev]&quot;
-</code></pre>
+<h2 id="which-model-should-i-start-with">Which model should I start with?</h2>
+<table>
+<thead>
+<tr>
+<th>Your situation</th>
+<th>Start with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A strong, simple baseline</td>
+<td><code>SimpleViT</code> / <code>SimpleViT1DModel</code> / <code>SimpleViT3DModel</code></td>
+</tr>
+<tr>
+<td>A small dataset, trained from scratch</td>
+<td><code>CCT</code> or <code>ConvMixer</code> (convolutional tokenization helps when data is scarce)</td>
+</tr>
+<tr>
+<td>ImageNet-pretrained features</td>
+<td><code>mixer_b16_224(pretrained=True)</code></td>
+</tr>
+<tr>
+<td>Long sequences or many patches</td>
+<td><code>EANet</code>, <code>FNet</code>, <code>gMLP</code>, <code>MLP-Mixer</code> (linear-cost or attention-free)</td>
+</tr>
+<tr>
+<td>High-resolution, multi-scale images</td>
+<td><code>SwinTModel</code> or a <code>focalnet_*</code> preset</td>
+</tr>
+<tr>
+<td>Video</td>
+<td><code>ViViT</code>, or <code>VideoMixerModel</code> for a cheaper baseline</td>
+</tr>
+</tbody>
+</table>
+<p>Not sure? Train two candidates for a few epochs and keep the better one. Since they share the same API, switching costs one line.</p>
 <hr />
-<h2 id="quickstart">Quickstart</h2>
-<h3 id="choose-your-preferred-backend">Choose Your Preferred Backend</h3>
-<p>Set the <code>KERAS_BACKEND</code> environment variable before importing Keras or K3IM:</p>
-<pre><code class="language-python">import os
-
-# Choose one: &quot;jax&quot;, &quot;torch&quot;, or &quot;tensorflow&quot;
-os.environ[&quot;KERAS_BACKEND&quot;] = &quot;jax&quot;
-</code></pre>
-<h3 id="1d-sequence-classification-example">1D Sequence Classification Example</h3>
-<pre><code class="language-python">import keras
-from k3im.simple_vit_1d import SimpleViT1DModel
-
-model = SimpleViT1DModel(
-    seq_len=500,
-    patch_size=20,
-    num_classes=10,
-    dim=64,
-    depth=4,
-    heads=4,
-    mlp_dim=128,
-    channels=1,
-)
-
-model.compile(
-    optimizer=&quot;adam&quot;,
-    loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True),
-    metrics=[&quot;accuracy&quot;],
-)
-</code></pre>
-<h3 id="2d-image-classification-example">2D Image Classification Example</h3>
-<pre><code class="language-python">from k3im.vit import ViT
-
-model = ViT(
-    image_size=(224, 224),
-    patch_size=(16, 16),
-    num_classes=1000,
-    dim=512,
-    depth=6,
-    heads=8,
-    mlp_dim=1024,
-    channels=3,
-)
-</code></pre>
-<h3 id="3d-video-classification-example">3D / Video Classification Example</h3>
-<pre><code class="language-python">from k3im.vivit import ViViT
-
-model = ViViT(
-    image_size=64,
-    image_patch_size=16,
-    frames=16,
-    frame_patch_size=2,
-    num_classes=10,
-    dim=128,
-    spatial_depth=4,
-    temporal_depth=4,
-    heads=4,
-    mlp_dim=256,
-    channels=3,
-)
-</code></pre>
-<hr />
-<h2 id="navigation">Navigation</h2>
+<h2 id="where-to-next">Where to next</h2>
 <ul>
-<li><a href="1d_models/">1D Models</a>: Architectures specialized for 1D signals and time-series.</li>
-<li><a href="2d_models/">2D Models</a>: Full suite of 2D Vision Transformers, MLPs, and hybrid models.</li>
-<li><a href="3d_models/">3D Models</a>: Volumetric 3D architectures.</li>
-<li><a href="space_time_models/">Space-Time Models</a>: Factorized space-time models for video.</li>
-<li><a href="layers/">Layers &amp; Blocks</a>: Reusable attention blocks, tokenizers, and custom layers.</li>
+<li><strong><a href="1d_models/">1D Models</a></strong>: time series, sensor signals, audio features <code>(batch, seq_len, channels)</code></li>
+<li><strong><a href="2d_models/">2D Models</a></strong>: images <code>(batch, height, width, channels)</code></li>
+<li><strong><a href="3d_models/">3D Models</a></strong>: volumes <code>(batch, depth, height, width, channels)</code></li>
+<li><strong><a href="space_time_models/">Space-Time Models</a></strong>: video <code>(batch, frames, height, width, channels)</code></li>
+<li><strong><a href="layers/">Layers &amp; Blocks</a></strong>: building blocks for your own architectures</li>
 </ul>
+<p>Found K3IM useful? <strong><a href="https://github.com/anas-rz/k3im">Star it on GitHub</a></strong> so other Keras users can find it. Missing a paper? <a href="https://github.com/anas-rz/k3im/issues">Open an issue or PR</a>.</p>
 
 
 
@@ -796,10 +801,10 @@ model = ViViT(
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "toc.integrate", "header.autohide"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "toc.integrate", "header.autohide"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

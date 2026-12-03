@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -634,23 +634,23 @@
 <h2 id="video-vision-transformer-vivit">Video Vision Transformer (<code>ViViT</code>)</h2>
 <p>Video Vision Transformer factorizes spatial and temporal transformers, extracting spatiotemporal tubelet tokens from video frames and applying spatial transformer encoders followed by temporal transformer encoders.</p>
 <p>Reference: <a href="https://arxiv.org/abs/2103.15691">ArXiv:2103.15691</a></p>
-<pre><code class="language-python">from k3im.vivit import ViViT
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.vivit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ViViT</span>
 
-model = ViViT(
-    image_size=64,
-    image_patch_size=16,
-    frames=16,
-    frame_patch_size=2,
-    num_classes=10,
-    dim=128,
-    spatial_depth=4,
-    temporal_depth=4,
-    heads=4,
-    mlp_dim=256,
-    channels=3,
-    pool=&quot;cls&quot;,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ViViT</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">image_patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frames</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frame_patch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">spatial_depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">temporal_depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+    <span class="n">channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">pool</span><span class="o">=</span><span class="s2">"cls"</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -812,23 +812,23 @@ model = ViViT(
 <h2 id="video-external-attention-network-videoeanet">Video External Attention Network (<code>VideoEANet</code>)</h2>
 <p>Space-time factorized external attention network, replacing self-attention with two small, learnable, shared memories with linear complexity in spatial and temporal dimensions.</p>
 <p>Reference: <a href="https://arxiv.org/abs/2105.02358">ArXiv:2105.02358</a></p>
-<pre><code class="language-python">from k3im.video_eanet import VideoEANet
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.video_eanet</span><span class="w"> </span><span class="kn">import</span> <span class="n">VideoEANet</span>
 
-model = VideoEANet(
-    image_size=64,
-    image_patch_size=16,
-    frames=16,
-    frame_patch_size=2,
-    num_classes=10,
-    dim=128,
-    spatial_depth=4,
-    temporal_depth=4,
-    heads=4,
-    mlp_dim=256,
-    channels=3,
-    pool=&quot;cls&quot;,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">VideoEANet</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">image_patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frames</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frame_patch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">spatial_depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">temporal_depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+    <span class="n">channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">pool</span><span class="o">=</span><span class="s2">"cls"</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -1012,21 +1012,21 @@ model = VideoEANet(
 <h2 id="video-mlp-mixer-videomixermodel">Video MLP-Mixer (<code>VideoMixerModel</code>)</h2>
 <p>Space-time adaptation of MLP-Mixer for video processing, performing spatial patch mixing followed by temporal frame mixing without self-attention.</p>
 <p>Reference: <a href="https://arxiv.org/abs/2105.01601">ArXiv:2105.01601</a></p>
-<pre><code class="language-python">from k3im.video_mixer import VideoMixerModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.video_mixer</span><span class="w"> </span><span class="kn">import</span> <span class="n">VideoMixerModel</span>
 
-model = VideoMixerModel(
-    image_size=64,
-    image_patch_size=16,
-    frames=16,
-    frame_patch_size=2,
-    num_classes=10,
-    dim=128,
-    spatial_depth=4,
-    temporal_depth=4,
-    mlp_dim=256,
-    channels=3,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">VideoMixerModel</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">image_patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frames</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frame_patch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">spatial_depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">temporal_depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+    <span class="n">channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -1200,10 +1200,10 @@ model = VideoMixerModel(
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "toc.integrate", "header.autohide"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "toc.integrate", "header.autohide"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

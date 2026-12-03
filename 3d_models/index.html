@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -765,21 +765,21 @@
 <hr />
 <h2 id="cait-3d-cait3dmodel">CaiT 3D (<code>CAiT3DModel</code>)</h2>
 <p>Class-Attention Image Transformer adapted to volumetric 3D tubelets.</p>
-<pre><code class="language-python">from k3im.cait_3d import CAiT3DModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.cait_3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">CAiT3DModel</span>
 
-model = CAiT3DModel(
-    image_size=64,
-    image_patch_size=16,
-    frames=16,
-    frame_patch_size=4,
-    num_classes=10,
-    dim=128,
-    depth=4,
-    cls_depth=2,
-    heads=4,
-    mlp_dim=256,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">CAiT3DModel</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">image_patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frames</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frame_patch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">cls_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -900,21 +900,21 @@ model = CAiT3DModel(
 </div><hr />
 <h2 id="compact-convolutional-transformer-3d-cct3dmodel">Compact Convolutional Transformer 3D (<code>CCT3DModel</code>)</h2>
 <p>Compact 3D convolutional tokenization with sequence pooling.</p>
-<pre><code class="language-python">from k3im.cct_3d import CCT3DModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.cct_3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">CCT3DModel</span>
 
-model = CCT3DModel(
-    input_shape=(16, 64, 64, 3),
-    num_heads=4,
-    projection_dim=128,
-    kernel_size=3,
-    stride=2,
-    padding=1,
-    transformer_units=[128, 256],
-    stochastic_depth_rate=0.1,
-    transformer_layers=2,
-    num_classes=10,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">CCT3DModel</span><span class="p">(</span>
+    <span class="n">input_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+    <span class="n">num_heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">projection_dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">transformer_units</span><span class="o">=</span><span class="p">[</span><span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">],</span>
+    <span class="n">stochastic_depth_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">transformer_layers</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -1071,20 +1071,20 @@ model = CCT3DModel(
 </div><hr />
 <h2 id="convmixer-3d-convmixer3dmodel">ConvMixer 3D (<code>ConvMixer3DModel</code>)</h2>
 <p>Isotrophic 3D convolution architecture using <code>(2+1)D</code> factorized convolutions.</p>
-<pre><code class="language-python">from k3im.convmixer_3d import ConvMixer3DModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.convmixer_3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConvMixer3DModel</span>
 
-model = ConvMixer3DModel(
-    image_size=64,
-    num_frames=16,
-    filters=128,
-    depth=4,
-    kernel_size=5,
-    kernel_depth=3,
-    patch_size=4,
-    patch_depth=2,
-    num_classes=10,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ConvMixer3DModel</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">num_frames</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">filters</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">kernel_size</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">kernel_depth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">patch_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -1172,20 +1172,20 @@ The hyperparameter values are taken from the paper.</p>
 </div><hr />
 <h2 id="external-attention-network-3d-eanet3dmodel">External Attention Network 3D (<code>EANet3DModel</code>)</h2>
 <p>External attention mechanism operating over 3D tubelet patches.</p>
-<pre><code class="language-python">from k3im.eanet3d import EANet3DModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.eanet3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">EANet3DModel</span>
 
-model = EANet3DModel(
-    image_size=64,
-    image_patch_size=16,
-    frames=16,
-    frame_patch_size=4,
-    num_classes=10,
-    dim=128,
-    depth=4,
-    heads=4,
-    mlp_dim=256,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">EANet3DModel</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">image_patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frames</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frame_patch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -1316,20 +1316,20 @@ model = EANet3DModel(
 </div><hr />
 <h2 id="fourier-net-3d-fnet3dmodel">Fourier Net 3D (<code>FNet3DModel</code>)</h2>
 <p>Fast 3D parameter-free Fourier Transform layers replacing self-attention.</p>
-<pre><code class="language-python">from k3im.fnet_3d import FNet3DModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.fnet_3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">FNet3DModel</span>
 
-model = FNet3DModel(
-    image_size=64,
-    image_patch_size=16,
-    frames=16,
-    frame_patch_size=4,
-    num_classes=10,
-    dim=128,
-    depth=4,
-    hidden_units=256,
-    dropout_rate=0.1,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">FNet3DModel</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">image_patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frames</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frame_patch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">hidden_units</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+    <span class="n">dropout_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -1440,20 +1440,20 @@ model = FNet3DModel(
 </div><hr />
 <h2 id="gmlp-3d-gmlp3dmodel">gMLP 3D (<code>gMLP3DModel</code>)</h2>
 <p>Volumetric gMLP with 3D Spatial Gating Units across tubelet patches.</p>
-<pre><code class="language-python">from k3im.gmlp_3d import gMLP3DModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.gmlp_3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">gMLP3DModel</span>
 
-model = gMLP3DModel(
-    image_size=64,
-    image_patch_size=16,
-    frames=16,
-    frame_patch_size=4,
-    num_classes=10,
-    dim=128,
-    depth=4,
-    hidden_units=128,
-    dropout_rate=0.1,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">gMLP3DModel</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">image_patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frames</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frame_patch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">hidden_units</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">dropout_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -1564,20 +1564,20 @@ model = gMLP3DModel(
 </div><hr />
 <h2 id="mlp-mixer-3d-mlpmixer3dmodel">MLP-Mixer 3D (<code>MLPMixer3DModel</code>)</h2>
 <p>MLP-Mixer architecture applied to 3D tubelets.</p>
-<pre><code class="language-python">from k3im.mlp_mixer_3d import MLPMixer3DModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.mlp_mixer_3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">MLPMixer3DModel</span>
 
-model = MLPMixer3DModel(
-    image_size=64,
-    image_patch_size=16,
-    frames=16,
-    frame_patch_size=4,
-    num_classes=10,
-    dim=128,
-    depth=4,
-    hidden_units=128,
-    dropout_rate=0.1,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">MLPMixer3DModel</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">image_patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frames</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frame_patch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">hidden_units</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">dropout_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -1688,20 +1688,20 @@ model = MLPMixer3DModel(
 </div><hr />
 <h2 id="simple-vit-3d-simplevit3dmodel">Simple ViT 3D (<code>SimpleViT3DModel</code>)</h2>
 <p>Volumetric Simple Vision Transformer with average pooling and sinusoidal position embeddings.</p>
-<pre><code class="language-python">from k3im.simple_vit_3d import SimpleViT3DModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.simple_vit_3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleViT3DModel</span>
 
-model = SimpleViT3DModel(
-    image_size=64,
-    image_patch_size=16,
-    frames=16,
-    frame_patch_size=4,
-    num_classes=10,
-    dim=128,
-    depth=4,
-    heads=4,
-    mlp_dim=256,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">SimpleViT3DModel</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">image_patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frames</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frame_patch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -1816,21 +1816,21 @@ model = SimpleViT3DModel(
 </div><hr />
 <h2 id="vision-transformer-3d-vit3dmodel">Vision Transformer 3D (<code>ViT3DModel</code>)</h2>
 <p>Standard ViT scaled to volumetric 3D token inputs.</p>
-<pre><code class="language-python">from k3im.vit_3d import ViT3DModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.vit_3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">ViT3DModel</span>
 
-model = ViT3DModel(
-    image_size=64,
-    image_patch_size=16,
-    frames=16,
-    frame_patch_size=4,
-    num_classes=10,
-    dim=128,
-    depth=4,
-    heads=4,
-    mlp_dim=256,
-    pool=&quot;mean&quot;,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ViT3DModel</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">image_patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frames</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">frame_patch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+    <span class="n">pool</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -2008,10 +2008,10 @@ model = ViT3DModel(
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "toc.integrate", "header.autohide"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "toc.integrate", "header.autohide"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

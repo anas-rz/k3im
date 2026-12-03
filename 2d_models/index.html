@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -953,20 +953,20 @@
 <hr />
 <h2 id="class-attention-in-image-transformers-caitmodel">Class-Attention in Image Transformers (<code>CaiTModel</code>)</h2>
 <p>Decoupled patch self-attention and class-attention stages for deeper and more stable ViTs.</p>
-<pre><code class="language-python">from k3im.cait import CaiTModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.cait</span><span class="w"> </span><span class="kn">import</span> <span class="n">CaiTModel</span>
 
-model = CaiTModel(
-    image_size=(224, 224),
-    patch_size=(16, 16),
-    num_classes=1000,
-    dim=384,
-    depth=24,
-    heads=8,
-    mlp_dim=1536,
-    cls_depth=2,
-    channels=3,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">CaiTModel</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="p">(</span><span class="mi">224</span><span class="p">,</span> <span class="mi">224</span><span class="p">),</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">384</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">1536</span><span class="p">,</span>
+    <span class="n">cls_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -1289,21 +1289,21 @@ model = CaiTModel(
 </div><hr />
 <h2 id="compact-convolutional-transformer-cct">Compact Convolutional Transformer (<code>CCT</code>)</h2>
 <p>Compact transformers using convolutional tokenization and sequence pooling.</p>
-<pre><code class="language-python">from k3im.cct import CCT
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.cct</span><span class="w"> </span><span class="kn">import</span> <span class="n">CCT</span>
 
-model = CCT(
-    input_shape=(224, 224, 3),
-    num_heads=8,
-    projection_dim=64,
-    kernel_size=3,
-    stride=1,
-    padding=1,
-    transformer_units=[128, 256],
-    stochastic_depth_rate=0.1,
-    transformer_layers=2,
-    num_classes=1000,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">CCT</span><span class="p">(</span>
+    <span class="n">input_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">224</span><span class="p">,</span> <span class="mi">224</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+    <span class="n">num_heads</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">projection_dim</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>
+    <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">stride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+    <span class="n">transformer_units</span><span class="o">=</span><span class="p">[</span><span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">],</span>
+    <span class="n">stochastic_depth_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">transformer_layers</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -1705,17 +1705,17 @@ model = CCT(
 </div><hr />
 <h2 id="convmixer-convmixer">ConvMixer (<code>ConvMixer</code>)</h2>
 <p>Isotrophic convolutional architecture applying depthwise and pointwise convolutions over patch representations.</p>
-<pre><code class="language-python">from k3im.convmixer import ConvMixer
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.convmixer</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConvMixer</span>
 
-model = ConvMixer(
-    image_size=224,
-    filters=256,
-    depth=8,
-    kernel_size=5,
-    patch_size=7,
-    num_classes=1000,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ConvMixer</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span>
+    <span class="n">filters</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">kernel_size</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -1961,18 +1961,18 @@ model = ConvMixer(
 </div><hr />
 <h2 id="cross-vit-crossvit">Cross ViT (<code>CrossViT</code>)</h2>
 <p>Dual-branch multi-scale Vision Transformer with cross-attention token fusion.</p>
-<pre><code class="language-python">from k3im.cross_vit import CrossViT
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.cross_vit</span><span class="w"> </span><span class="kn">import</span> <span class="n">CrossViT</span>
 
-model = CrossViT(
-    image_size=224,
-    num_classes=1000,
-    sm_dim=192,
-    lg_dim=384,
-    channels=3,
-    sm_patch_size=12,
-    lg_patch_size=16,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">CrossViT</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">sm_dim</span><span class="o">=</span><span class="mi">192</span><span class="p">,</span>
+    <span class="n">lg_dim</span><span class="o">=</span><span class="mi">384</span><span class="p">,</span>
+    <span class="n">channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">sm_patch_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
+    <span class="n">lg_patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -2538,18 +2538,18 @@ model = CrossViT(
 </div><hr />
 <h2 id="deep-vit-deepvit">Deep ViT (<code>DeepViT</code>)</h2>
 <p>Re-attention mechanism preventing attention collapse when scaling Vision Transformers to deeper layers.</p>
-<pre><code class="language-python">from k3im.deepvit import DeepViT
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.deepvit</span><span class="w"> </span><span class="kn">import</span> <span class="n">DeepViT</span>
 
-model = DeepViT(
-    image_size=224,
-    patch_size=16,
-    num_classes=1000,
-    dim=384,
-    depth=16,
-    heads=12,
-    mlp_dim=1536,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">DeepViT</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">384</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">1536</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -2908,21 +2908,21 @@ model = DeepViT(
 </div><hr />
 <h2 id="external-attention-network-eanet">External Attention Network (<code>EANet</code>)</h2>
 <p>Linear complexity attention replacing self-attention with two external learnable memories.</p>
-<pre><code class="language-python">from k3im.eanet import EANet
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.eanet</span><span class="w"> </span><span class="kn">import</span> <span class="n">EANet</span>
 
-model = EANet(
-    input_shape=(224, 224, 3),
-    patch_size=16,
-    embedding_dim=256,
-    num_transformer_blocks=4,
-    mlp_dim=512,
-    num_heads=8,
-    dim_coefficient=4,
-    attention_dropout=0.1,
-    projection_dropout=0.1,
-    num_classes=1000,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">EANet</span><span class="p">(</span>
+    <span class="n">input_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">224</span><span class="p">,</span> <span class="mi">224</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">embedding_dim</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+    <span class="n">num_transformer_blocks</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
+    <span class="n">num_heads</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">dim_coefficient</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">attention_dropout</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">projection_dropout</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -3239,17 +3239,17 @@ model = EANet(
 </div><hr />
 <h2 id="fourier-net-fnetmodel">Fourier Net (<code>FNetModel</code>)</h2>
 <p>Fast and parameter-free 2D discrete Fourier Transform replaces the self-attention layer.</p>
-<pre><code class="language-python">from k3im.fnet import FNetModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.fnet</span><span class="w"> </span><span class="kn">import</span> <span class="n">FNetModel</span>
 
-model = FNetModel(
-    image_size=224,
-    patch_size=16,
-    embedding_dim=256,
-    num_blocks=4,
-    dropout_rate=0.1,
-    num_classes=1000,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">FNetModel</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">embedding_dim</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+    <span class="n">num_blocks</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">dropout_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -3530,14 +3530,14 @@ model = FNetModel(
 </div><hr />
 <h2 id="focal-modulation-network-focalnetmodel-variants">Focal Modulation Network (<code>FocalNetModel</code> &amp; Variants)</h2>
 <p>Attention-free hierarchical contextualization with gated modulation. Includes pre-configured builders (<code>focalnet_tiny_srf</code>, <code>focalnet_small_srf</code>, <code>focalnet_base_srf</code>, <code>focalnet_kid</code>, etc.).</p>
-<pre><code class="language-python">from k3im.focalnet import focalnet_kid, focalnet_tiny_srf
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.focalnet</span><span class="w"> </span><span class="kn">import</span> <span class="n">focalnet_kid</span><span class="p">,</span> <span class="n">focalnet_tiny_srf</span>
 
-# Small testing model
-model_kid = focalnet_kid(img_size=28, in_channels=1, num_classes=10)
+<span class="c1"># Small testing model</span>
+<span class="n">model_kid</span> <span class="o">=</span> <span class="n">focalnet_kid</span><span class="p">(</span><span class="n">img_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">in_channels</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 
-# Tiny model with small receptive field
-model_tiny = focalnet_tiny_srf(img_size=224, num_classes=1000)
-</code></pre>
+<span class="c1"># Tiny model with small receptive field</span>
+<span class="n">model_tiny</span> <span class="o">=</span> <span class="n">focalnet_tiny_srf</span><span class="p">(</span><span class="n">img_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span> <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -3755,17 +3755,17 @@ model_tiny = focalnet_tiny_srf(img_size=224, num_classes=1000)
 </div><hr />
 <h2 id="gmlp-gmlpmodel">gMLP (<code>gMLPModel</code>)</h2>
 <p>MLP architecture featuring a 2D Spatial Gating Unit (SGU).</p>
-<pre><code class="language-python">from k3im.gmlp import gMLPModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.gmlp</span><span class="w"> </span><span class="kn">import</span> <span class="n">gMLPModel</span>
 
-model = gMLPModel(
-    image_size=224,
-    patch_size=16,
-    embedding_dim=256,
-    num_blocks=6,
-    dropout_rate=0.1,
-    num_classes=1000,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">gMLPModel</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">embedding_dim</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+    <span class="n">num_blocks</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">dropout_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -4052,17 +4052,17 @@ model = gMLPModel(
 </div><hr />
 <h2 id="mlp-mixer-mlpmixer">MLP-Mixer (<code>MlpMixer</code>)</h2>
 <p>Exclusively MLP-based architecture with spatial mixing across tokens and channel mixing across features.</p>
-<pre><code class="language-python">from k3im.mlp_mixer import MlpMixer
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.mlp_mixer</span><span class="w"> </span><span class="kn">import</span> <span class="n">MlpMixer</span>
 
-model = MlpMixer(
-    num_classes=1000,
-    img_size=224,
-    in_chans=3,
-    patch_size=16,
-    num_blocks=8,
-    embed_dim=512,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">MlpMixer</span><span class="p">(</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">img_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span>
+    <span class="n">in_chans</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">num_blocks</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">embed_dim</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -4488,18 +4488,18 @@ model = MlpMixer(
 </div><hr />
 <h2 id="simple-vit-simplevit">Simple ViT (<code>SimpleViT</code>)</h2>
 <p>Streamlined Vision Transformer with 2D sinusoidal position embeddings and global average pooling.</p>
-<pre><code class="language-python">from k3im.simple_vit import SimpleViT
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.simple_vit</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleViT</span>
 
-model = SimpleViT(
-    image_size=224,
-    patch_size=16,
-    num_classes=1000,
-    dim=512,
-    depth=6,
-    heads=8,
-    mlp_dim=1024,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">SimpleViT</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -4832,19 +4832,19 @@ model = SimpleViT(
 </div><hr />
 <h2 id="simple-vit-with-fft-simplevitfft">Simple ViT with FFT (<code>SimpleViTFFT</code>)</h2>
 <p>Simple Vision Transformer enriched with frequency-domain Fast Fourier Transform features.</p>
-<pre><code class="language-python">from k3im.simple_vit_with_fft import SimpleViTFFT
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.simple_vit_with_fft</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleViTFFT</span>
 
-model = SimpleViTFFT(
-    image_size=224,
-    patch_size=16,
-    freq_patch_size=16,
-    num_classes=1000,
-    dim=512,
-    depth=6,
-    heads=8,
-    mlp_dim=1024,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">SimpleViTFFT</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">freq_patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -5217,19 +5217,19 @@ model = SimpleViTFFT(
 </div><hr />
 <h2 id="simple-vit-with-register-tokens-simplevit_rt">Simple ViT with Register Tokens (<code>SimpleViT_RT</code>)</h2>
 <p>Adds register tokens to eliminate artifact artifacts in feature maps.</p>
-<pre><code class="language-python">from k3im.simple_vit_with_register_tokens import SimpleViT_RT
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.simple_vit_with_register_tokens</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleViT_RT</span>
 
-model = SimpleViT_RT(
-    image_size=224,
-    patch_size=16,
-    num_classes=1000,
-    dim=512,
-    depth=6,
-    heads=8,
-    mlp_dim=1024,
-    num_register_tokens=4,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">SimpleViT_RT</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+    <span class="n">num_register_tokens</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -5564,21 +5564,21 @@ model = SimpleViT_RT(
 </div><hr />
 <h2 id="swin-transformer-swintmodel">Swin Transformer (<code>SwinTModel</code>)</h2>
 <p>Hierarchical Vision Transformer using shifted window self-attention.</p>
-<pre><code class="language-python">from k3im.swint import SwinTModel
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.swint</span><span class="w"> </span><span class="kn">import</span> <span class="n">SwinTModel</span>
 
-model = SwinTModel(
-    img_size=224,
-    patch_size=4,
-    embed_dim=96,
-    num_heads=4,
-    window_size=7,
-    num_mlp=256,
-    qkv_bias=True,
-    dropout_rate=0.1,
-    shift_size=3,
-    num_classes=1000,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">SwinTModel</span><span class="p">(</span>
+    <span class="n">img_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">embed_dim</span><span class="o">=</span><span class="mi">96</span><span class="p">,</span>
+    <span class="n">num_heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">window_size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+    <span class="n">num_mlp</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span>
+    <span class="n">qkv_bias</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">dropout_rate</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span>
+    <span class="n">shift_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -5940,19 +5940,19 @@ model = SwinTModel(
 </div><hr />
 <h2 id="vit-with-tokenlearner-vitokenlearner">ViT with TokenLearner (<code>ViTokenLearner</code>)</h2>
 <p>Adaptive visual token selection using TokenLearner units.</p>
-<pre><code class="language-python">from k3im.token_learner import ViTokenLearner
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.token_learner</span><span class="w"> </span><span class="kn">import</span> <span class="n">ViTokenLearner</span>
 
-model = ViTokenLearner(
-    image_size=224,
-    patch_size=16,
-    num_classes=1000,
-    dim=512,
-    depth=6,
-    heads=8,
-    mlp_dim=1024,
-    token_learner_units=8,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ViTokenLearner</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+    <span class="n">token_learner_units</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -6408,18 +6408,18 @@ model = ViTokenLearner(
 </div><hr />
 <h2 id="vision-transformer-vit">Vision Transformer (<code>ViT</code>)</h2>
 <p>Original Vision Transformer with learned class token and learnable position embeddings.</p>
-<pre><code class="language-python">from k3im.vit import ViT
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.vit</span><span class="w"> </span><span class="kn">import</span> <span class="n">ViT</span>
 
-model = ViT(
-    image_size=(224, 224),
-    patch_size=(16, 16),
-    num_classes=1000,
-    dim=512,
-    depth=6,
-    heads=8,
-    mlp_dim=1024,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">ViT</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="p">(</span><span class="mi">224</span><span class="p">,</span> <span class="mi">224</span><span class="p">),</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -6750,19 +6750,19 @@ model = ViT(
 </div><hr />
 <h2 id="vit-with-patch-dropout-simplevitpd">ViT with Patch Dropout (<code>SimpleViTPD</code>)</h2>
 <p>Randomly drops patch embeddings during training to improve regularization and computational throughput.</p>
-<pre><code class="language-python">from k3im.vit_with_patch_dropout import SimpleViTPD
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">k3im.vit_with_patch_dropout</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleViTPD</span>
 
-model = SimpleViTPD(
-    image_size=224,
-    patch_size=16,
-    num_classes=1000,
-    dim=512,
-    depth=6,
-    heads=8,
-    mlp_dim=1024,
-    patch_dropout=0.25,
-)
-</code></pre>
+<span class="n">model</span> <span class="o">=</span> <span class="n">SimpleViTPD</span><span class="p">(</span>
+    <span class="n">image_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span>
+    <span class="n">patch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">num_classes</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">dim</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
+    <span class="n">depth</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+    <span class="n">heads</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">mlp_dim</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+    <span class="n">patch_dropout</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
 
 
 <div class="doc doc-object doc-function">
@@ -7161,10 +7161,10 @@ model = SimpleViTPD(
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "toc.integrate", "header.autohide"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "toc.integrate", "header.autohide"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
