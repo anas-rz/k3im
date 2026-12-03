@@ -1,120 +1,96 @@
 # K3IM: Keras 3 Image Models
 
-![Logo](assets/Banner.png)
+![K3IM banner](assets/Banner.png)
 
-**K3IM** empowers you with a rich collection of modern vision and classification models tailored for **1D data** (time series, signals, audio), **2D images**, **3D volumetric scans**, and **spatiotemporal video data**.
+**38 published architectures for signals, images, volumes and video. Each is a plain `keras.Model` that runs on JAX, PyTorch or TensorFlow.**
 
-Built natively on **Keras 3**, all models effortlessly run across **TensorFlow**, **PyTorch**, or **JAX** without changing a single line of model code.
-
----
-
-## Key Features
-
-- **Multi-Backend Support**: Seamlessly switch between JAX, PyTorch, and TensorFlow backends.
-- **Comprehensive Dimensionality Coverage**:
-  - **1D Models**: Transformers, Mixers, and MLPs tailored for sequences and sensor signals.
-  - **2D Image Models**: ViT, CaiT, CCT, Swin, ConvMixer, gMLP, FocalNet, MLP-Mixer, TokenLearner, and more.
-  - **3D & Video Models**: 3D Vision Transformers, ConvMixer 3D, and space-time factorized architectures (ViViT, Video-Mixer, Video-EANet).
-- **Lightweight & Modular**: High performance implementations with clean, readable code and minimal dependencies.
-
----
-
-## Installation
+Getting from *"this paper looks right for my data"* to *"it's training on my data"* usually means a weekend of porting code and fixing shapes. With K3IM it's one import, a few size arguments, and `.fit()`.
 
 ```bash
-pip install k3im
-```
-
-Or install in editable mode for development:
-
-```bash
-git clone https://github.com/anas-rz/k3im.git
-cd k3im
-pip install -e ".[dev]"
+pip install -U k3im
 ```
 
 ---
 
-## Quickstart
-
-### Choose Your Preferred Backend
-
-Set the `KERAS_BACKEND` environment variable before importing Keras or K3IM:
+## Train a model in 60 seconds
 
 ```python
 import os
+os.environ["KERAS_BACKEND"] = "jax"  # or "torch" / "tensorflow", set BEFORE importing keras
 
-# Choose one: "jax", "torch", or "tensorflow"
-os.environ["KERAS_BACKEND"] = "jax"
-```
-
-### 1D Sequence Classification Example
-
-```python
+import numpy as np
 import keras
-from k3im.simple_vit_1d import SimpleViT1DModel
+from k3im.simple_vit import SimpleViT
 
-model = SimpleViT1DModel(
-    seq_len=500,
-    patch_size=20,
-    num_classes=10,
-    dim=64,
-    depth=4,
-    heads=4,
-    mlp_dim=128,
-    channels=1,
+x = np.random.rand(64, 32, 32, 3).astype("float32")  # replace with your images
+y = np.random.randint(0, 10, size=(64,))              # replace with your labels
+
+model = SimpleViT(
+    image_size=32, patch_size=8, num_classes=10,
+    dim=64, depth=2, heads=4, mlp_dim=128, channels=3,
 )
-
 model.compile(
     optimizer="adam",
-    loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+    loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True),  # models return logits
     metrics=["accuracy"],
 )
+model.fit(x, y, epochs=1, batch_size=16)
 ```
 
-### 2D Image Classification Example
+Every model in the library works the same way.
 
-```python
-from k3im.vit import ViT
-
-model = ViT(
-    image_size=(224, 224),
-    patch_size=(16, 16),
-    num_classes=1000,
-    dim=512,
-    depth=6,
-    heads=8,
-    mlp_dim=1024,
-    channels=3,
-)
-```
-
-### 3D / Video Classification Example
-
-```python
-from k3im.vivit import ViViT
-
-model = ViViT(
-    image_size=64,
-    image_patch_size=16,
-    frames=16,
-    frame_patch_size=2,
-    num_classes=10,
-    dim=128,
-    spatial_depth=4,
-    temporal_depth=4,
-    heads=4,
-    mlp_dim=256,
-    channels=3,
-)
-```
+!!! warning "Set the backend first"
+    `KERAS_BACKEND` must be set before the first `import keras`, whether directly or through `k3im`. Keras reads it once, at import time.
 
 ---
 
-## Navigation
+## What you get
 
-- [1D Models](1d_models.md): Architectures specialized for 1D signals and time-series.
-- [2D Models](2d_models.md): Full suite of 2D Vision Transformers, MLPs, and hybrid models.
-- [3D Models](3d_models.md): Volumetric 3D architectures.
-- [Space-Time Models](space_time_models.md): Factorized space-time models for video.
-- [Layers & Blocks](layers.md): Reusable attention blocks, tokenizers, and custom layers.
+| | |
+|---|---|
+| **38 ready-to-train architectures** | ViT, Swin, CaiT, CCT, ConvMixer, CrossViT, DeepViT, EANet, FNet, FocalNet, gMLP, MLP-Mixer, TokenLearner, ViViT and more |
+| **4 data shapes** | [1D signals](1d_models.md) · [2D images](2d_models.md) · [3D volumes](3d_models.md) · [video](space_time_models.md) |
+| **3 backends** | JAX, PyTorch, TensorFlow. Switch with one environment variable |
+| **Pretrained weights** | `mixer_b16_224` and `mixer_l16_224` (ImageNet, 224×224) |
+| **Backbones** | 2D models return features instead of logits with `num_classes=None` (all except MLP-Mixer) |
+| **Augmentation in the graph** | 2D models (except MLP-Mixer) accept an `aug=` layer |
+| **Reusable layers** | [Tokenizers, class tokens, external attention, focal modulation…](layers.md) |
+| **Runnable notebooks** | [1D](examples/spin_up_the_simplest_1d.ipynb) · [2D](examples/spin_up_the_simplest.ipynb) · [3D/video](examples/spin_up_the_simplest_3d_video.ipynb) |
+| **MIT license** | Use it at work, ship it, fork it |
+
+**No lock-in.** A K3IM model is a standard `keras.Model`, so `summary()`, callbacks, `fit`/`evaluate`/`predict` and weight saving work as usual. Each architecture is one short, readable module.
+
+---
+
+## Why you can rely on it
+
+- **Tested on every push** across JAX, PyTorch and TensorFlow on Python 3.10–3.12. Each model must build, return the correct output shape with finite values, and then complete a training step that actually updates its weights.
+- **The README examples are executed by the test suite**, so they stay correct.
+- **Traceable to the papers.** Every page links each model to its original publication. Many models are ports of well-reviewed reference code from [`vit-pytorch`](https://github.com/lucidrains/vit-pytorch) and the official [Keras code examples](https://keras.io/examples/vision/).
+
+---
+
+## Which model should I start with?
+
+| Your situation | Start with |
+|---|---|
+| A strong, simple baseline | `SimpleViT` / `SimpleViT1DModel` / `SimpleViT3DModel` |
+| A small dataset, trained from scratch | `CCT` or `ConvMixer` (convolutional tokenization helps when data is scarce) |
+| ImageNet-pretrained features | `mixer_b16_224(pretrained=True)` |
+| Long sequences or many patches | `EANet`, `FNet`, `gMLP`, `MLP-Mixer` (linear-cost or attention-free) |
+| High-resolution, multi-scale images | `SwinTModel` or a `focalnet_*` preset |
+| Video | `ViViT`, or `VideoMixerModel` for a cheaper baseline |
+
+Not sure? Train two candidates for a few epochs and keep the better one. Since they share the same API, switching costs one line.
+
+---
+
+## Where to next
+
+- **[1D Models](1d_models.md)**: time series, sensor signals, audio features `(batch, seq_len, channels)`
+- **[2D Models](2d_models.md)**: images `(batch, height, width, channels)`
+- **[3D Models](3d_models.md)**: volumes `(batch, depth, height, width, channels)`
+- **[Space-Time Models](space_time_models.md)**: video `(batch, frames, height, width, channels)`
+- **[Layers & Blocks](layers.md)**: building blocks for your own architectures
+
+Found K3IM useful? **[Star it on GitHub](https://github.com/anas-rz/k3im)** so other Keras users can find it. Missing a paper? [Open an issue or PR](https://github.com/anas-rz/k3im/issues).

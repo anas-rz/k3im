@@ -1,551 +1,283 @@
-# K3IM: Keras 3 Image Models
+# K3IM: 38 published architectures for signals, images, volumes and video, ready to `.fit()` on any Keras backend
 
-K3IM empowers you with a rich collection of classification models tailored for images, 1D data, 3D structures, and spatiotemporal data. Built upon Keras 3, these models effortlessly work across TensorFlow, PyTorch, or JAX, offering you flexibility across different machine learning frameworks.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/anas-rz/k3im/main/assets/Banner.png" alt="K3IM banner" width="100%">
+</p>
 
-![Logo](assets/Banner.png)
+<p align="center">
+  <a href="https://pypi.org/project/k3im/"><img src="https://img.shields.io/pypi/v/k3im?color=blue" alt="PyPI"></a>
+  <a href="https://pypi.org/project/k3im/"><img src="https://img.shields.io/pypi/pyversions/k3im" alt="Python versions"></a>
+  <a href="https://github.com/anas-rz/k3im/actions/workflows/tests.yml"><img src="https://github.com/anas-rz/k3im/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://anas-rz.github.io/k3im/"><img src="https://img.shields.io/badge/docs-online-brightgreen" alt="Docs"></a>
+  <a href="https://pepy.tech/project/k3im"><img src="https://static.pepy.tech/badge/k3im" alt="Downloads"></a>
+  <a href="https://github.com/anas-rz/k3im/stargazers"><img src="https://img.shields.io/github/stars/anas-rz/k3im?style=social" alt="GitHub stars"></a>
+  <a href="https://github.com/anas-rz/k3im/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT license"></a>
+</p>
 
-# Table of Contents
+**Getting from "this paper looks right for my data" to "it's training on my data" usually means a weekend of porting PyTorch code, fixing shapes and fighting a framework you don't use. K3IM cuts that to one import.**
 
-1. [K3IM: Keras 3 Image Models](#k3im-keras-3-image-models)
-2. [Installation](#installation)
-3. [Usage](#usage)
-    1. [Leverage pre-built models](#1-leverage-pre-built-models)
-    2. [Craft custom models](#2-craft-custom-models)
-    3. [Choose your preferred backend](#3-choose-your-preferred-backend)
-4. [Explore 1D models interactively in Colab](#explore-1d-models-interactively-in-colab)
-5. [Explore 2D models interactively in Colab](#explore-2d-models-interactively-in-colab)
-6. [Explore 3D/Video models interactively in Colab](#explore-3dvideo-models-interactively-in-colab)
-7. [Class-Attention in Image Transformers (CaiT)](#class-attention-in-image-transformers-cait)
-8. [Compact Convolution Transformer](#compact-convolution-transformer)
-    1. [1D](#1d)
-    2. [2D](#2d)
-    3. [3D](#3d)
-9. [ConvMixer](#convmixer)
-    1. [1D](#1d-1)
-    2. [2D](#2d-1)
-    3. [3D](#3d-1)
-10. [Cross ViT](#cross-vit)
-11. [Deep ViT](#deep-vit)
-12. [External Attention Network](#external-attention-network)
-    1. [1D](#1d-2)
-    2. [2D](#2d-2)
-    3. [3D](#3d-2)
-13. [Fourier Net](#fourier-net)
-14. [Focal Modulation Network](#focal-modulation-network)
-15. [gMLP](#gmlp)
-    1. [1D](#1d-3)
-    2. [2D](#2d-3)
-    3. [3D](#3d-3)
-16. [MLP Mixer](#mlp-mixer)
-    1. [1D](#1d-4)
-    2. [2D](#2d-4)
-    3. [3D](#3d-4)
-17. [Simple Vision Transformer](#simple-vision-transformer)
-    1. [1D](#1d-5)
-    2. [3D](#3d-5)
-18. [Simple Vision Transformer with FFT](#simple-vision-transformer-with-fft)
-    1. [2D](#2d-5)
-19. [Simple Vision Transformer with Register Tokens](#simple-vision-transformer-with-register-tokens)
-    1. [Image/2D](#image2d)
-20. [Swin Transformer](#swin-transformer)
-21. [Token Learner](#token-learner)
-22. [Vision Transformer](#vision-transformer)
-    1. [1D](#1d-6)
-23. [Vision Transformer with Patch Dropout](#vision-transformer-with-patch-dropout)
-    1. [Image/2D](#image2d-1)
+Every model is a plain `keras.Model`. You pick an architecture, set a few sizes, and call `.fit()`. The same code runs on **JAX, PyTorch or TensorFlow**, and the same architecture family comes in **1D, 2D, 3D and video** versions, so moving from time series to images to video only changes the import.
 
+```bash
+pip install -U k3im
+```
 
-## Installation
+---
 
-Simply run `pip install k3im --upgrade` in your terminal to unleash the power of K3IM's diverse classification models.
+## Contents
 
+- [Train a model in 60 seconds](#train-a-model-in-60-seconds)
+- [What you get](#what-you-get)
+- [Why you can rely on it](#why-you-can-rely-on-it)
+- [The model catalog](#the-model-catalog)
+- [Which model should I start with?](#which-model-should-i-start-with)
+- [One API, four data shapes](#one-api-four-data-shapes)
+- [More than classification](#more-than-classification)
+- [Try it in Colab (no install)](#try-it-in-colab-no-install)
+- [Documentation](#documentation)
+- [Contributing](#contributing)
+- [Credits](#credits)
 
+---
 
-## Usage
+## Train a model in 60 seconds
 
-K3IM empowers you to:
+Copy, paste, run. This trains a Vision Transformer end to end on CPU. Swap the random arrays for your own data and you're done.
 
-1) Leverage pre-built models: Import and train existing models for seamless adaptation to your specific classification tasks.
-2) Craft custom models: Build unique architectures tailored to your needs by utilizing K3IM's versatile layers.
-
-Choose your preferred  backend:
 ```python
 import os
-os.environ['KERAS_BACKEND'] = 'jax' #or 'tensorflow' or 'torch' 
-```
-> [!IMPORTANT]
-> Make sure to set the `KERAS_BACKEND` before import any K3IM/Keras, it
-> will be used to set up Keras when it is first imported.
+os.environ["KERAS_BACKEND"] = "jax"  # or "torch" or "tensorflow": set it BEFORE importing keras
 
-### Explore 1D models interactively in Colab: 
-
-Dive into practical examples and witness the capabilities of K3IM's 1D models firsthand: <a target="_blank" href="https://colab.research.google.com/github/anas-rz/k3im/blob/main/spinups/spin_up_the_simplest_1d.ipynb">
-  <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
-</a>
-
-
-### Explore 2D models interactively in Colab:
-Explore various image models interactively: <a target="_blank" href="https://colab.research.google.com/github/anas-rz/k3im/blob/main/spinups/spin_up_the_simplest.ipynb">
-  <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
-</a>
-
-> [!NOTE]  
-> All 2D Models contain `aug` keyword argument to include data augmentation in the model.
-
-### Explore 3D/Video models interactively in Colab:
-
- Explore various 3D/space-time factorized models interactively:<a target="_blank" href="https://colab.research.google.com/github/anas-rz/k3im/blob/main/spinups/spin_up_the_simplest_3d_video.ipynb">
-  <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
-</a>
-
-
-### Class-Attention in Image Transformers (CaiT)
-
-```python
-from k3im.cait import CaiTModel # jax ✅, tensorflow ✅, torch ✅
-model = CaiTModel(
-    image_size=(28, 28),
-    patch_size=(7, 7),
-    num_classes=10,
-    dim=32,
-    depth=2,
-    heads=8,
-    mlp_dim=64,
-    cls_depth=2,
-    channels=1,
-    dim_head=64,
-)
-```
-### Compact Convolution Transformer
-
-CCT proposes compact transformers by using convolutions instead of patching and performing sequence pooling. This allows for CCT to have high accuracy and a low number of parameters.
-
-#### 1D
-```python
-from k3im.cct_1d import CCT_1DModel
-model = CCT_1DModel(
-    input_shape=(500, 1),
-    num_heads=4,
-    projection_dim=154,
-    kernel_size=10,
-    stride=15,
-    padding=5,
-    transformer_units=[154],
-    stochastic_depth_rate=0.5,
-    transformer_layers=1,
-    num_classes=4,
-    positional_emb=False,
-)
-```
-#### 2D
-```python
-from k3im.cct import CCT
-
-model = CCT(
-    input_shape=input_shape,
-    num_heads=8,
-    projection_dim=32,
-    kernel_size=3,
-    stride=3,
-    padding=2,
-    transformer_units=[16, 32],
-    stochastic_depth_rate=0.6,
-    transformer_layers=2,
-    num_classes=10,
-    positional_emb=False,
-)
-```
-#### 3D
-```python
-from k3im.cct_3d import CCT3DModel
-model = CCT3DModel(input_shape=(28, 28, 28, 1),
-    num_heads=4,
-    projection_dim=64,
-    kernel_size=4,
-    stride=4,
-    padding=2,
-    transformer_units=[16, 64],
-    stochastic_depth_rate=0.6,
-    transformer_layers=2,
-    num_classes=10,
-    positional_emb=False,)
-```
-### ConvMixer
-
-ConvMixer uses recipes from the recent isotrophic architectures like ViT, MLP-Mixer (Tolstikhin et al.), such as using the same depth and resolution across different layers in the network, residual connections, and so on.
-
-#### 1D
-```python
-from k3im.convmixer_1d import ConvMixer1DModel
-model = ConvMixer1DModel(seq_len=500,
-    n_features=1,
-    filters=128,
-    depth=4,
-    kernel_size=15,
-    patch_size=4,
-    num_classes=10,)
-```
-#### 2D
-```python
-from k3im.convmixer import ConvMixer # Check convmixer
-
-model = ConvMixer(
-    image_size=28, filters=64, depth=8, kernel_size=3, patch_size=2, num_classes=10, num_channels=1
-)
-```
-#### 3D
-```python
-from k3im.convmixer_3d import ConvMixer3DModel
-model = ConvMixer3DModel(image_size=28,
-    num_frames=28,
-    filters=32,
-    depth=2,
-    kernel_size=4,
-    kernel_depth=3,
-    patch_size=3,
-    patch_depth=3,
-    num_classes=10,
-    num_channels=1)
-```
-### Cross ViT
-```python
-from k3im.cross_vit import CrossViT # jax ✅, tensorflow ✅, torch ✅
-model = CrossViT(
-    image_size=28,
-    num_classes=10,
-    sm_dim=32,
-    lg_dim=42,
-    channels=1,
-    sm_patch_size=4,
-    sm_enc_depth=1,
-    sm_enc_heads=8,
-    sm_enc_mlp_dim=48,
-    sm_enc_dim_head=56,
-    lg_patch_size=7,
-    lg_enc_depth=2,
-    lg_enc_heads=8,
-    lg_enc_mlp_dim=84,
-    lg_enc_dim_head=72,
-    cross_attn_depth=2,
-    cross_attn_heads=8,
-    cross_attn_dim_head=64,
-    depth=3,
-    dropout=0.1,
-    emb_dropout=0.1
-)
-```
-### Deep ViT
-
-```python
-from k3im.deepvit import DeepViT
-model = DeepViT(image_size=28,
-    patch_size=7,
-    num_classes=10,
-    dim=64,
-    depth=2,
-    heads=8,
-    mlp_dim=84,
-    pool="cls",
-    channels=1,
-    dim_head=64,
-    dropout=0.0,
-    emb_dropout=0.0)
-```
-
-### External Attention Network
-
-Based on two external, small, learnable, and shared memories, which can be implemented easily by simply using two cascaded linear layers and two normalization layers. It conveniently replaces self-attention as used in existing architectures. External attention has linear complexity, as it only implicitly considers the correlations between all samples.
-
-#### 1D
-
-```python
-from k3im.eanet_1d import EANet1DModel
-model = EANet1DModel(
-    seq_len=500,
-    patch_size=20,
-    num_classes=10,
-    dim=96,
-    depth=3,
-    heads=32,
-    mlp_dim=64,
-    dim_coefficient=2,
-    attention_dropout=0.0,
-    channels=1,
-)
-```
-#### 2D
-```python
-from k3im.eanet import EANet
-model = EANet(
-    input_shape=input_shape,
-    patch_size=7,
-    embedding_dim=64,
-    num_transformer_blocks=2,
-    mlp_dim=32,
-    num_heads=16,
-    dim_coefficient=2,
-    attention_dropout=0.5,
-    projection_dropout=0.5,
-    num_classes=10,
-)
-```
-#### 3D
-```python
-from k3im.eanet3d import EANet3DModel
-model = EANet3DModel(
-    image_size=28,
-    image_patch_size=7,
-    frames=28,
-    frame_patch_size=7,
-    num_classes=10,
-    dim=64,
-    depth=2,
-    heads=4,
-    mlp_dim=32,
-    channels=1,
-    dim_coefficient=4,
-    projection_dropout=0.0,
-    attention_dropout=0,
-)
-```
-### Fourier Net
-
-The FNet uses a similar block to the Transformer block. However, FNet replaces the self-attention layer in the Transformer block with a parameter-free 2D Fourier transformation layer:
-One 1D Fourier Transform is applied along the patches.
-One 1D Fourier Transform is applied along the channels.
-
-```python
-from k3im.fnet import FNetModel 
-model = FNetModel(
-    image_size=28,
-    patch_size=7,
-    embedding_dim=64,
-    num_blocks=2,
-    dropout_rate=0.4,
-    num_classes=10,
-    positional_encoding=False,
-    num_channels=1,
-)
-
-```
-
-### Focal Modulation Network
-Released by Microsoft in 2022, FocalNet or Focal Modulation Network is an attention-free architecture achieving superior performance than SoTA self-attention (SA) methods across various vision benchmarks. 
-```python
-from k3im.focalnet import focalnet_kid # jax ✅, tensorflow ✅, torch ✅
-model = focalnet_kid(img_size=28, in_channels=1, num_classes=10)
-model.summary()
-```
-
-### gMLP
-
-The gMLP is a MLP architecture that features a Spatial Gating Unit (SGU). The SGU enables cross-patch interactions across the spatial (channel) dimension, by:
-
-1. Transforming the input spatially by applying linear projection across patches (along channels).
-
-2. Applying element-wise multiplication of the input and its spatial transformation.
-
-1D
-```python
-from k3im.gmlp_1d import gMLP1DModel
-model = gMLP1DModel(seq_len=500, patch_size=20, num_classes=10, dim=64, depth=4, channels=1, dropout_rate=0.0)
-```
-2D
-```python
-from k3im.gmlp import gMLPModel
-model = gMLPModel(
-    image_size=28,
-    patch_size=7,
-    embedding_dim=32,
-    num_blocks=4,
-    dropout_rate=0.5,
-    num_classes=10,
-    positional_encoding=False,
-    num_channels=1,
-)
-```
-3D
-```python
-from k3im.gmlp_3d import gMLP3DModel
-model = gMLP3DModel(
-    image_size=28,
-    image_patch_size=7,
-    frames=28,
-    frame_patch_size=7,
-    num_classes=10,
-    dim=32,
-    depth=4,
-    hidden_units=32,
-    dropout_rate=0.4,
-    channels=1,
-)
-```
-
-### MLP Mixer
-
-MLP-Mixer is an architecture based exclusively on multi-layer perceptrons (MLPs), that contains two types of MLP layers: 
-One applied independently to image patches, which mixes the per-location features.
-The other applied across patches (along channels), which mixes spatial information.
-This is similar to a depthwise separable convolution based model such as the Xception model, but with two chained dense transforms, no max pooling, and layer normalization instead of batch normalization.
-
-```python
-from k3im.mlp_mixer_1d import Mixer1DModel
-model = Mixer1DModel(seq_len=500, patch_size=20, num_classes=10, dim=64, depth=4, channels=1, dropout_rate=0.0)
-```
-2D
-
-Just In:  `mixer_b16_224`, `mixer_l16_224` come with pretrained weights
-```python
+import numpy as np
 import keras
-from k3im.mlp_mixer import mixer_b16_224, mixer_l16_224, mixer_s32_224, mixer_b32_224, mixer_b16_224
-model = mixer_b16_224(pretrained=True) # will automatically download weights and load it.
-inputs = keras.random.uniform((1, 224, 224, 3))
-out = model(inputs)
-```
-3D
-```python
-from k3im.mlp_mixer_3d import MLPMixer3DModel
+from k3im.simple_vit import SimpleViT
 
-model = MLPMixer3DModel(
-    image_size=28,
-    image_patch_size=7,
-    frames=28,
-    frame_patch_size=7,
-    num_classes=10,
-    dim=32,
-    depth=4,
-    hidden_units=32,
-    dropout_rate=0.4,
-    channels=1,
+# Stand-in data: 64 RGB images (32x32) across 10 classes. Replace with your own.
+x = np.random.rand(64, 32, 32, 3).astype("float32")
+y = np.random.randint(0, 10, size=(64,))
+
+model = SimpleViT(
+    image_size=32, patch_size=8, num_classes=10,
+    dim=64, depth=2, heads=4, mlp_dim=128, channels=3,
 )
+model.compile(
+    optimizer="adam",
+    loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True),  # models return logits
+    metrics=["accuracy"],
+)
+model.fit(x, y, epochs=1, batch_size=16)
 ```
-### Simple Vision Transformer
+
+That's the whole API. Every other model in the library is built and trained the same way.
+
+> [!IMPORTANT]
+> Set `KERAS_BACKEND` before the first `import keras`, whether directly or through `k3im`. Keras reads it once, at import time.
+
+---
+
+## What you get
+
+| | |
+|---|---|
+| **38 ready-to-train architectures** | ViT, Swin, CaiT, CCT, ConvMixer, CrossViT, DeepViT, EANet, FNet, FocalNet, gMLP, MLP-Mixer, TokenLearner, ViViT and more |
+| **4 data shapes** | 1D signals & time series, 2D images, 3D volumes, video |
+| **3 backends** | JAX, PyTorch, TensorFlow. Switch with one environment variable |
+| **Pretrained weights** | `mixer_b16_224` and `mixer_l16_224` (ImageNet, 224×224) download on first use |
+| **Backbones** | 2D models return feature tokens instead of logits when you pass `num_classes=None` |
+| **Augmentation in the graph** | 2D models (except MLP-Mixer) accept an `aug=` layer, so augmentation runs inside the model on whichever backend you use |
+| **Reusable layers** | Tokenizers, class tokens, external attention, focal modulation and more, for building your own models |
+| **3 Colab notebooks** | 1D, 2D and 3D/video walkthroughs that run in your browser |
+| **MIT license** | Use it at work, ship it in products, fork it |
+
+**No lock-in.** A K3IM model is a standard `keras.Model`: `summary()`, callbacks, `fit`/`evaluate`/`predict` and weight saving all work as usual. Each architecture is one short, readable module whose only internal dependency is a small shared `commons.py`. If you outgrow the library, copy the two files into your project.
+
+---
+
+## Why you can rely on it
+
+- **Tested in CI on every push.** 88 tests across 3 backends and 3 Python versions (9 configurations). Every model gets a *smoke test* (builds, runs a forward pass, returns the right shape and finite values) and a *training test* (compiles, computes a loss, back-propagates and actually updates its weights). [See the workflow →](https://github.com/anas-rz/k3im/blob/main/.github/workflows/tests.yml)
+- **Every snippet in this README is executed by the test suite.** If an example here breaks, CI fails. ([`tests/test_readme.py`](https://github.com/anas-rz/k3im/blob/main/tests/test_readme.py))
+- **Faithful to the papers.** Each architecture links to its original publication below. Many are ports of well-reviewed reference code: Phil Wang's [`vit-pytorch`](https://github.com/lucidrains/vit-pytorch) and the official [Keras code examples](https://keras.io/examples/vision/).
+- **Built on Keras 3**, the multi-backend Keras from the Keras team, not a wrapper around one framework.
+
+---
+
+## The model catalog
+
+Each row is one architecture. The columns give the class to import for each data shape.
+
+| Architecture | Paper | 1D (signals) | 2D (images) | 3D (volumes) | Video |
+|---|---|---|---|---|---|
+| Vision Transformer | [Dosovitskiy et al., 2020](https://arxiv.org/abs/2010.11929) | `ViT1DModel` | `ViT` | `ViT3DModel` | `ViViT` ([Arnab et al.](https://arxiv.org/abs/2103.15691)) |
+| Simple ViT | [Beyer et al., 2022](https://arxiv.org/abs/2205.01580) | `SimpleViT1DModel` | `SimpleViT` | `SimpleViT3DModel` | |
+| CaiT | [Touvron et al., 2021](https://arxiv.org/abs/2103.17239) | `CAiT_1DModel` | `CaiTModel` | `CAiT3DModel` | |
+| Compact Convolutional Transformer | [Hassani et al., 2021](https://arxiv.org/abs/2104.05704) | `CCT_1DModel` | `CCT` | `CCT3DModel` | |
+| ConvMixer | [Trockman & Kolter, 2022](https://arxiv.org/abs/2201.09792) | `ConvMixer1DModel` | `ConvMixer` | `ConvMixer3DModel` | |
+| External Attention (EANet) | [Guo et al., 2021](https://arxiv.org/abs/2105.02358) | `EANet1DModel` | `EANet` | `EANet3DModel` | `VideoEANet` |
+| FNet | [Lee-Thorp et al., 2021](https://arxiv.org/abs/2105.03824) | `FNet1DModel` | `FNetModel` | `FNet3DModel` | |
+| gMLP | [Liu et al., 2021](https://arxiv.org/abs/2105.08050) | `gMLP1DModel` | `gMLPModel` | `gMLP3DModel` | |
+| MLP-Mixer | [Tolstikhin et al., 2021](https://arxiv.org/abs/2105.01601) | `Mixer1DModel` | `MlpMixer` ★ | `MLPMixer3DModel` | `VideoMixerModel` |
+| CrossViT | [Chen et al., 2021](https://arxiv.org/abs/2103.14899) | | `CrossViT` | | |
+| DeepViT | [Zhou et al., 2021](https://arxiv.org/abs/2103.11886) | | `DeepViT` | | |
+| FocalNet | [Yang et al., 2022](https://arxiv.org/abs/2203.11926) | | `FocalNetModel` + 16 presets | | |
+| Swin Transformer | [Liu et al., 2021](https://arxiv.org/abs/2103.14030) | | `SwinTModel` | | |
+| TokenLearner | [Ryoo et al., 2021](https://arxiv.org/abs/2106.11297) | | `ViTokenLearner` | | |
+| ViT + Register Tokens | [Darcet et al., 2023](https://arxiv.org/abs/2309.16588) | | `SimpleViT_RT` | | |
+| ViT + Patch Dropout | [Liu et al., 2022](https://arxiv.org/abs/2208.07220) | | `SimpleViTPD` | | |
+| Simple ViT + FFT | | | `SimpleViTFFT` | | |
+
+★ pretrained ImageNet weights available. Totals: 9 in 1D, 17 in 2D, 9 in 3D, 3 for video.
+
+Full signatures and copy-paste examples for every model: **[1D](https://anas-rz.github.io/k3im/1d_models/) · [2D](https://anas-rz.github.io/k3im/2d_models/) · [3D](https://anas-rz.github.io/k3im/3d_models/) · [Video](https://anas-rz.github.io/k3im/space_time_models/)**
+
+---
+
+## Which model should I start with?
+
+You don't have to read 17 papers first. These are reasonable starting points:
+
+| Your situation | Start with | Why |
+|---|---|---|
+| You want a strong, simple baseline | `SimpleViT` (or its 1D/3D version) | Few knobs, well-understood, trains reliably |
+| You have a small dataset and are training from scratch | `CCT` or `ConvMixer` | Convolutional tokenization brings in locality, which helps when data is scarce |
+| You need ImageNet-pretrained features at 224×224 | `mixer_b16_224(pretrained=True)` | Downloads weights and you can fine-tune right away |
+| Long sequences or many patches, where attention cost hurts | `EANet`, `FNet`, `gMLP`, `MLP-Mixer` | Linear-cost or attention-free mixing |
+| High-resolution images with multi-scale structure | `SwinTModel` or a `focalnet_*` preset | Hierarchical, window-based or modulation-based context |
+| Video | `ViViT`, or `VideoMixerModel` for a cheaper baseline | Factorized space-time processing |
+
+If you're unsure, train two candidates for a few epochs on your data and keep the better one. Every model uses the same `compile`/`fit` workflow, so trying another costs a single line.
+
+---
+
+## One API, four data shapes
+
+Moving to a different kind of data means changing the import and the size arguments. Nothing else changes.
+
+**1D: time series, sensor signals, audio features.** Input: `(batch, seq_len, channels)`.
 
 ```python
 from k3im.simple_vit_1d import SimpleViT1DModel
-model = SimpleViT1DModel(seq_len=500,
-    patch_size=20,
-    num_classes=10,
-    dim=32,
-    depth=3,
-    heads=8,
-    mlp_dim=64,
-    channels=1,
-    dim_head=64)
+
+model = SimpleViT1DModel(
+    seq_len=500, patch_size=20, num_classes=4,
+    dim=64, depth=4, heads=4, mlp_dim=128, channels=1,
+)
 ```
-3D
+
+**3D: CT/MRI volumes, point grids.** Input: `(batch, depth, height, width, channels)`.
 
 ```python
 from k3im.simple_vit_3d import SimpleViT3DModel
 
 model = SimpleViT3DModel(
-    image_size=28,
-    image_patch_size=7,
-    frames=28,
-    frame_patch_size=7,
-    num_classes=10,
-    dim=32,
-    depth=2,
-    heads=4,
-    mlp_dim=32,
-    channels=1,
-    dim_head=64,
+    image_size=28, image_patch_size=7, frames=28, frame_patch_size=7,
+    num_classes=10, dim=64, depth=2, heads=4, mlp_dim=128, channels=1,
 )
 ```
-### Simple Vision Transformer with FFT
-2D
-```python
-from k3im.simple_vit_with_fft import SimpleViTFFT
-model = SimpleViTFFT(image_size=28, patch_size=7, freq_patch_size=7, num_classes=10, dim=32, depth=2, 
-                     heads=8, mlp_dim=64, channels=1, 
-                     dim_head = 16)
-```
-### Simple Vision Transformer with Register Tokens
 
-Image/2D
-```python
-from k3im.simple_vit_with_register_tokens import SimpleViT_RT
-model = SimpleViT_RT(image_size=28,
-    patch_size=7,
-    num_classes=10,
-    dim=32,
-    depth=2,
-    heads=4,
-    mlp_dim=64,
-    num_register_tokens=4,
-    channels=1,
-    dim_head=64,)
-```
-### Swin Transformer
-
-Swin Transformer is a hierarchical Transformer whose representations are computed with shifted windows. The shifted window scheme brings greater efficiency by limiting self-attention computation to non-overlapping local windows while also allowing for cross-window connections. 
-```python
-from k3im.swint import SwinTModel
-model = SwinTModel(
-    img_size=28,
-    patch_size=7,
-    embed_dim=32,
-    num_heads=4,
-    window_size=4,
-    num_mlp=4,
-    qkv_bias=True,
-    dropout_rate=0.2,
-    shift_size=2,
-    num_classes=10,
-    in_channels=1,
-)
-
-```
-
-### Token Learner
+**Video: factorized space-time.** Input: `(batch, frames, height, width, channels)`.
 
 ```python
-from k3im.token_learner import ViTokenLearner
-model = ViTokenLearner(image_size=28,
-    patch_size=7,
-    num_classes=10,
-    dim=64,
-    depth=4,
-    heads=4,
-    mlp_dim=32,
-    token_learner_units=2,
-    channels=1,
-    dim_head=64,
-    dropout_rate=0.,
-    pool="mean", use_token_learner=True)
-```
+from k3im.vivit import ViViT
 
-### Vision Transformer
-```python
-from k3im.vit_1d import ViT1DModel
-model = ViT1DModel(seq_len=500,
-    patch_size=20,
-    num_classes=10,
-    dim=32,
-    depth=3,
-    heads=8,
-    mlp_dim=64,
-    channels=1,
-    dim_head=64)
-```
-
-
-
-### Vision Transformer with Patch Dropout
-
-```python
-from k3im.vit_with_patch_dropout import SimpleViTPD
-model = SimpleViTPD(
-    image_size=28,
-    patch_size=7,
-    num_classes=10,
-    dim=32,
-    depth=4,
-    heads=8,
-    mlp_dim=42,
-    patch_dropout=0.25,
-    channels=1,
-    dim_head=16,
-    pool="mean",
+model = ViViT(
+    image_size=64, image_patch_size=16, frames=16, frame_patch_size=2,
+    num_classes=10, dim=128, spatial_depth=2, temporal_depth=2,
+    heads=4, mlp_dim=256, channels=3,
 )
 ```
+
+---
+
+## More than classification
+
+**Fine-tune pretrained weights** (downloaded and cached on first use):
+
+```python
+import keras
+from k3im.mlp_mixer import mixer_b16_224
+
+model = mixer_b16_224(pretrained=True)  # doc-test: network
+logits = model(keras.random.uniform((1, 224, 224, 3)))
+```
+
+**Use a model as a backbone.** Pass `num_classes=None` to any 2D model except MLP-Mixer to get feature tokens instead of logits, then add your own head:
+
+```python
+import keras
+from k3im.vit import ViT
+
+backbone = ViT(
+    image_size=64, patch_size=8, num_classes=None,
+    dim=64, depth=2, heads=4, mlp_dim=128, channels=3,
+)
+features = keras.layers.GlobalAveragePooling1D()(backbone.output)
+outputs = keras.layers.Dense(1, activation="sigmoid")(features)  # e.g. a binary head
+model = keras.Model(backbone.input, outputs)
+```
+
+**Put augmentation inside the model.** 2D models (except MLP-Mixer) accept `aug=`:
+
+```python
+import keras
+from k3im.simple_vit import SimpleViT
+
+aug = keras.Sequential([
+    keras.layers.RandomFlip("horizontal"),
+    keras.layers.RandomRotation(0.1),
+])
+model = SimpleViT(
+    image_size=32, patch_size=8, num_classes=10,
+    dim=64, depth=2, heads=4, mlp_dim=128, aug=aug,
+)
+```
+
+**Build your own architecture** from K3IM's layers: tokenizers, class and register tokens, external attention, focal modulation, sequence pooling and more. [Browse the layers →](https://anas-rz.github.io/k3im/layers/)
+
+---
+
+## Try it in Colab (no install)
+
+Each notebook builds and trains several models in your browser.
+
+| Data | Notebook |
+|---|---|
+| 1D signals | <a target="_blank" href="https://colab.research.google.com/github/anas-rz/k3im/blob/main/spinups/spin_up_the_simplest_1d.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> |
+| 2D images | <a target="_blank" href="https://colab.research.google.com/github/anas-rz/k3im/blob/main/spinups/spin_up_the_simplest.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> |
+| 3D & video | <a target="_blank" href="https://colab.research.google.com/github/anas-rz/k3im/blob/main/spinups/spin_up_the_simplest_3d_video.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> |
+
+---
+
+## Documentation
+
+**[anas-rz.github.io/k3im](https://anas-rz.github.io/k3im/)** has the full API reference, with signatures and a copy-paste example for every model and layer.
+
+Optional extras install a backend for you:
+
+```bash
+pip install "k3im[jax]"         # or k3im[torch], k3im[tensorflow]
+```
+
+---
+
+## Contributing
+
+Is a paper missing, or is an architecture only available in 2D when you need it in 1D or 3D? Contributions are welcome.
+
+```bash
+git clone https://github.com/anas-rz/k3im.git && cd k3im
+pip install -e ".[dev]"
+KERAS_BACKEND=jax pytest              # repeat with torch / tensorflow
+```
+
+A new model needs a smoke test and a training test (see [`tests/conftest.py`](https://github.com/anas-rz/k3im/blob/main/tests/conftest.py) for the two helpers) and an entry in the docs.
+
+If K3IM saved you a weekend, **[star the repo](https://github.com/anas-rz/k3im)**. Stars are how other Keras users find it.
+
+---
+
+## Credits
+
+K3IM stands on the work of the paper authors above and of the people who wrote the reference implementations it ports, especially [Phil Wang (lucidrains)](https://github.com/lucidrains/vit-pytorch), Sayak Paul and the other authors of the [Keras code examples](https://keras.io/examples/vision/), and [timm](https://github.com/huggingface/pytorch-image-models), the source of the MLP-Mixer checkpoints.
+
+Released under the [MIT License](https://github.com/anas-rz/k3im/blob/main/LICENSE).
