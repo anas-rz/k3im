@@ -2,38 +2,126 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://anas-rz.github.io/k3im/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
-         <loc>https://anas-rz.github.io/k3im/1d_models/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
-         <loc>https://anas-rz.github.io/k3im/2d_models/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
-         <loc>https://anas-rz.github.io/k3im/3d_models/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
-         <loc>https://anas-rz.github.io/k3im/layers/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
-         <loc>https://anas-rz.github.io/k3im/space_time_models/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <loc>https://anas-rz.github.io/k3im/contributing/</loc>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://anas-rz.github.io/k3im/examples/spin_up_the_simplest/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://anas-rz.github.io/k3im/examples/spin_up_the_simplest_1d/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
     </url>
     <url>
          <loc>https://anas-rz.github.io/k3im/examples/spin_up_the_simplest_3d_video/</loc>
-         <lastmod>2026-12-03</lastmod>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/getting-started/choosing-a-model/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/getting-started/installation/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/getting-started/quickstart/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/guides/augmentation/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/guides/backbones/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/guides/custom-models/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/guides/pretrained/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/cait/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/cct/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/convmixer/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/cross-vit/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/deep-vit/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/eanet/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/fnet/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/focalnet/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/gmlp/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/mlp-mixer/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/patch-dropout/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/register-tokens/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/simple-vit-fft/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/simple-vit/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/swin/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/token-learner/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/models/vit/</loc>
+         <lastmod>2026-12-04</lastmod>
+    </url>
+    <url>
+         <loc>https://anas-rz.github.io/k3im/reference/layers/</loc>
+         <lastmod>2026-12-04</lastmod>
     </url>
 </urlset>

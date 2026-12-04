@@ -1,0 +1,24 @@
+/* Landing hero */
+.k3-hero { text-align: center; padding: 1.5rem 0 0.5rem; }
+.k3-hero h1 { font-size: 3.2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.4rem; color: var(--md-primary-fg-color); }
+.k3-tagline { font-size: 1.15rem; line-height: 1.6; color: var(--md-default-fg-color--light); margin: 0 auto 1.4rem; max-width: 44rem; }
+.k3-hero .md-button { margin: 0.25rem; }
+
+/* Model page metadata box */
+.k3-meta table { font-size: 0.75rem; }
+.k3-meta table th:empty { display: none; }
+.k3-meta thead { display: none; }
+
+/* Header-less key/value tables */
+.md-typeset table:not([class]) thead tr th:empty { padding: 0; }
+
+/* API entries: separate each object clearly */
+.doc-object.doc-function, .doc-object.doc-class { border-top: 1px solid var(--md-default-fg-color--lightest); padding-top: 0.6rem; margin-top: 1.6rem; }
+.doc-signature { font-size: 0.8em; }
+
+/* Landing card grids: 4-up for data shapes, 2x2 for selling points */
+.md-typeset .grid.k3-grid-4 { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.md-typeset .grid.k3-grid { grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); }
+
+/* Keep class names on one line in tables */
+.md-typeset table:not([class]) td code { white-space: nowrap; }
