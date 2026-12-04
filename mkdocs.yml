@@ -1,66 +1,141 @@
 site_name: K3IM
-
-
+site_description: 38 published architectures for 1D signals, 2D images, 3D volumes and video, as plain Keras 3 models for JAX, PyTorch and TensorFlow.
+site_url: https://anas-rz.github.io/k3im/
+repo_url: https://github.com/anas-rz/k3im
+repo_name: anas-rz/k3im
+edit_uri: ""  # notebooks live in /spinups via a symlink, so edit links would be wrong
 docs_dir: docs
 
-# steals from Patrick Kidger
-
 theme:
-  name: "material"
-  features:
-        - navigation.sections  # Sections are included in the navigation on the left.
-        - toc.integrate  # Table of contents is integrated on the left; does not appear separately on the right.
-        - header.autohide  # header disappears as you scroll
-  palette:
-        # Light mode / dark mode
-        # We deliberately don't automatically use `media` to check a user's preferences. We default to light mode as
-        # (a) it looks more professional, and (b) is more obvious about the fact that it offers a (dark mode) toggle.
-        - scheme: default
-          primary: white
-          accent: amber
-          toggle:
-            icon: material/weather-night
-            name: Switch to dark mode
-        - scheme: slate
-          primary: black
-          accent: amber
-          toggle:
-            icon: material/weather-sunny
-            name: Switch to light mode
+  name: material
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  icon:
+    repo: fontawesome/brands/github
   font:
-        text: Montserrat
-        code: Ubuntu Mono
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: red
+      accent: red
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: red
+      accent: red
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - search.suggest
+    - search.highlight
+    - toc.follow
+    - content.code.copy
+    - content.tabs.link  # picking "1D signals" on one page selects it everywhere
+
+extra_css:
+  - stylesheets/extra.css
 
 markdown_extensions:
   - admonition
+  - attr_list
+  - md_in_html
   - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 plugins:
-  - search  # default search plugin; needs manually re-enabling when using any other plugins
-  - autorefs  # Cross-links to headings
-  - mkdocs-jupyter  # Jupyter notebooks
+  - search
+  - autorefs
+  - mkdocs-jupyter:
+      include_source: true
   - mkdocstrings:
       handlers:
         python:
           options:
-            line_length: 60
+            docstring_style: google
+            docstring_options:
+              warn_missing_types: false
+            docstring_section_style: list
+            show_root_heading: true
+            show_root_full_path: false
+            show_root_toc_entry: true
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            heading_level: 3
+            separate_signature: true
+            show_signature_annotations: false
+            line_length: 80
             show_bases: false
-            show_signature: true
-            
-
-site_url: https://anas-rz.github.io/k3im/
-repo_url: https://github.com/anas-rz/k3im
-repo_name: anas-rz/k3im
-edit_uri: ""  # No edit button, as some of our pages are in /docs and some in /examples via symlink, so it's impossible for them all to be accurate
+            show_source: true
+            members_order: source
+            filters: ["!^_"]
+  - redirects:
+      redirect_maps:
+        1d_models.md: models/index.md
+        2d_models.md: models/index.md
+        3d_models.md: models/index.md
+        space_time_models.md: models/index.md
+        layers.md: reference/layers.md
 
 nav:
-  - k3im: index.md
-  - 1D Models: 1d_models.md
-  - 2D Models: 2d_models.md
-  - 3D Models: 3d_models.md
-  - Space-Time Models: space_time_models.md
-  - Examples 1D: examples/spin_up_the_simplest_1d.ipynb
-  - Examples 2D: examples/spin_up_the_simplest.ipynb
-  - Examples 3D/Space-Time: examples/spin_up_the_simplest_3d_video.ipynb
-  - Layers, Blocks, Tokenizers, etc.: layers.md
+  - Home: index.md
+  - Getting started:
+      - Installation: getting-started/installation.md
+      - Quickstart: getting-started/quickstart.md
+      - Choosing a model: getting-started/choosing-a-model.md
+  - Guides:
+      - Pretrained weights: guides/pretrained.md
+      - Backbones & custom heads: guides/backbones.md
+      - Augmentation: guides/augmentation.md
+      - Building your own model: guides/custom-models.md
+  - Models:
+      - models/index.md
+      - Vision Transformers:
+          - Vision Transformer (ViT): models/vit.md
+          - Simple ViT: models/simple-vit.md
+          - CaiT: models/cait.md
+          - CrossViT: models/cross-vit.md
+          - DeepViT: models/deep-vit.md
+          - Swin Transformer: models/swin.md
+          - TokenLearner: models/token-learner.md
+          - ViT with Register Tokens: models/register-tokens.md
+          - ViT with Patch Dropout: models/patch-dropout.md
+          - Simple ViT with FFT: models/simple-vit-fft.md
+      - Convolutional hybrids:
+          - Compact Convolutional Transformer (CCT): models/cct.md
+          - ConvMixer: models/convmixer.md
+      - Attention-free & linear-cost:
+          - MLP-Mixer: models/mlp-mixer.md
+          - gMLP: models/gmlp.md
+          - FNet: models/fnet.md
+          - External Attention (EANet): models/eanet.md
+          - FocalNet: models/focalnet.md
+  - Notebooks:
+      - 1D signals: examples/spin_up_the_simplest_1d.ipynb
+      - 2D images: examples/spin_up_the_simplest.ipynb
+      - 3D & video: examples/spin_up_the_simplest_3d_video.ipynb
+  - Reference:
+      - Layers: reference/layers.md
+  - Contributing: contributing.md
