@@ -19,3 +19,6 @@
 /* Landing card grids: 4-up for data shapes, 2x2 for selling points */
 .md-typeset .grid.k3-grid-4 { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
 .md-typeset .grid.k3-grid { grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); }
+
+/* Keep class names on one line in tables */
+.md-typeset table:not([class]) td code { white-space: nowrap; }

@@ -96,7 +96,7 @@ That's the whole API. Every other model in the library is built and trained the 
 ## Why you can rely on it
 
 - **Tested in CI on every push.** 88 tests across 3 backends and 3 Python versions (9 configurations). Every model gets a *smoke test* (builds, runs a forward pass, returns the right shape and finite values) and a *training test* (compiles, computes a loss, back-propagates and actually updates its weights). [See the workflow →](https://github.com/anas-rz/k3im/blob/main/.github/workflows/tests.yml)
-- **Every snippet in this README is executed by the test suite.** If an example here breaks, CI fails. ([`tests/test_readme.py`](https://github.com/anas-rz/k3im/blob/main/tests/test_readme.py))
+- **Every code example in this README and in the docs is executed by the test suite.** If an example breaks, CI fails. ([`tests/test_doc_examples.py`](https://github.com/anas-rz/k3im/blob/main/tests/test_doc_examples.py))
 - **Faithful to the papers.** Each architecture links to its original publication below. Many are ports of well-reviewed reference code: Phil Wang's [`vit-pytorch`](https://github.com/lucidrains/vit-pytorch) and the official [Keras code examples](https://keras.io/examples/vision/).
 - **Built on Keras 3**, the multi-backend Keras from the Keras team, not a wrapper around one framework.
 
@@ -128,7 +128,7 @@ Each row is one architecture. The columns give the class to import for each data
 
 ★ pretrained ImageNet weights available. Totals: 9 in 1D, 17 in 2D, 9 in 3D, 3 for video.
 
-Full signatures and copy-paste examples for every model: **[1D](https://anas-rz.github.io/k3im/1d_models/) · [2D](https://anas-rz.github.io/k3im/2d_models/) · [3D](https://anas-rz.github.io/k3im/3d_models/) · [Video](https://anas-rz.github.io/k3im/space_time_models/)**
+Each architecture has its own docs page with tested examples for every data shape and the full API reference: **[browse the model catalog →](https://anas-rz.github.io/k3im/models/)**
 
 ---
 
@@ -232,7 +232,7 @@ model = SimpleViT(
 )
 ```
 
-**Build your own architecture** from K3IM's layers: tokenizers, class and register tokens, external attention, focal modulation, sequence pooling and more. [Browse the layers →](https://anas-rz.github.io/k3im/layers/)
+**Build your own architecture** from K3IM's layers: tokenizers, class and register tokens, external attention, focal modulation, sequence pooling and more. [Browse the layers →](https://anas-rz.github.io/k3im/reference/layers/) · [Worked example →](https://anas-rz.github.io/k3im/guides/custom-models/)
 
 ---
 
@@ -250,7 +250,12 @@ Each notebook builds and trains several models in your browser.
 
 ## Documentation
 
-**[anas-rz.github.io/k3im](https://anas-rz.github.io/k3im/)** has the full API reference, with signatures and a copy-paste example for every model and layer.
+**[anas-rz.github.io/k3im](https://anas-rz.github.io/k3im/)** has:
+
+- **[Getting started](https://anas-rz.github.io/k3im/getting-started/installation/)**: installation and backends, a quickstart, and how to choose a model
+- **Guides**: [pretrained weights & fine-tuning](https://anas-rz.github.io/k3im/guides/pretrained/), [backbones & custom heads](https://anas-rz.github.io/k3im/guides/backbones/), [augmentation](https://anas-rz.github.io/k3im/guides/augmentation/), [building your own model](https://anas-rz.github.io/k3im/guides/custom-models/)
+- **[Model catalog](https://anas-rz.github.io/k3im/models/)**: one page per architecture, with examples for each data shape and the full API
+- **[Layers reference](https://anas-rz.github.io/k3im/reference/layers/)** and runnable notebooks
 
 Optional extras install a backend for you:
 

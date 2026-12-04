@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Model catalog
 
 K3IM has **38 models** built from **17 architectures**. Most architectures come in more than one data shape. Every model is a function that returns a `keras.Model`, takes its input sizes as arguments and outputs **logits**.

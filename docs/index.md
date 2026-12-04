@@ -87,7 +87,7 @@ model.fit(x_train, y_train)
 
     ---
 
-    Every model is built, run and trained for a step on all three backends and Python 3.10–3.12 in CI. The README examples are executed too.
+    Every model is built, run and trained for a step on all three backends and Python 3.10–3.12 in CI. Every code example in these docs is executed too.
 
 -   :material-book-open-page-variant-outline:{ .lg .middle } **Traceable to the papers**
 
